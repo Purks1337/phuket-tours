@@ -21,9 +21,10 @@ const isPattaya =
       post.data.city.toLowerCase() === "pattaya"));
 const backUrl = isPattaya ? "/pattaya" : "/phuket";
 const backText = isPattaya ? "Назад к экскурсиям Паттайи" : "Назад к экскурсиям Пхукета";
+const locationText = isPattaya ? "в Паттайе" : "на Пхукете";
 ---
 
-<Layout title={`${post.data.title} | Bounty Tours`} description={`Бронируйте экскурсию «${post.data.title}» на Пхукете. ${post.data.subtitle || ''} Цена: ${post.data.priceAdult} бат. Забронируйте сейчас!`}>
+<Layout title={`${post.data.title} | Bounty Tours`} description={`Бронируйте экскурсию «${post.data.title}» ${locationText}. ${post.data.subtitle || ''} Цена: ${post.data.priceAdult} бат. Забронируйте сейчас!`}>
   <div class="mb-8">
     <a
       href={backUrl}
