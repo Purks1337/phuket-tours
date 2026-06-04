@@ -12,6 +12,8 @@ interface Props {
   city?: string;
 }
 
+import { transliterateSlug } from "../utils/slug";
+
 const { id, title, subtitle, priceAdult, priceChild, childAge, badges = [], packages, city } = Astro.props;
 const pricePrefix = Astro.props.pricePrefix || (packages && packages.length > 0 ? "от" : "");
 ---
@@ -35,7 +37,7 @@ const pricePrefix = Astro.props.pricePrefix || (packages && packages.length > 0 
 
   <div class="w-full lg:w-[180px]">
     <!-- Кнопка: фон черный, при наведении золотой, текст черный -->
-    <a href={`/excursions/${id}`} class="block w-full text-center bg-gray-900 group-hover:bg-[#E6C06D] text-white group-hover:text-gray-900 font-bold text-[13px] px-4 py-3 rounded-xl transition-all duration-300">
+    <a href={`/excursions/${transliterateSlug(id)}`} class="block w-full text-center bg-gray-900 group-hover:bg-[#E6C06D] text-white group-hover:text-gray-900 font-bold text-[13px] px-4 py-3 rounded-xl transition-all duration-300">
       Читать описание
     </a>
   </div>
